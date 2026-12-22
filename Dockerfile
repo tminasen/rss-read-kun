@@ -1,4 +1,4 @@
-FROM rust:1.85.1
+FROM rust:1.100.0
 ARG URL
 WORKDIR /app
 COPY . .
