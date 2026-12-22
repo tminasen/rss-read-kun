@@ -1,5 +1,7 @@
 # 依存パッケージの更新PRを週1回まとめて作成する。
-# 脆弱性の修正PR（security updates）はこの設定とは別で、リポジトリ設定でオンにするとアラート発生時にすぐ作られる。
+# 脆弱性の修正PR（security updates）は、リポジトリ設定でオンにするとアラート発生時にすぐ作られる。
+# 各エコシステムの「*-security」グループ（applies-to: security-updates）で、脆弱性の修正をエコシステムごとに1本のPRにまとめる。
+# cooldown（7日待ち）と minor/patch のグループは通常の更新（version updates）だけに効き、脆弱性の修正は待たずに作られる。
 version: 2
 updates:
   - package-ecosystem: cargo
@@ -14,6 +16,10 @@ updates:
     groups:
       cargo-minor-and-patch:
         update-types: [minor, patch]
+      # 脆弱性の修正PR（security updates）は、このエコシステム内で1本のPRにまとめる
+      cargo-security:
+        applies-to: security-updates
+        patterns: ['*']
   - package-ecosystem: github-actions
     directory: '/'
     schedule:
@@ -26,6 +32,10 @@ updates:
     groups:
       github-actions-minor-and-patch:
         update-types: [minor, patch]
+      # 脆弱性の修正PR（security updates）は、このエコシステム内で1本のPRにまとめる
+      github-actions-security:
+        applies-to: security-updates
+        patterns: ['*']
   - package-ecosystem: docker
     directory: '/'
     schedule:
@@ -38,3 +48,7 @@ updates:
     groups:
       docker-minor-and-patch:
         update-types: [minor, patch]
+      # 脆弱性の修正PR（security updates）は、このエコシステム内で1本のPRにまとめる
+      docker-security:
+        applies-to: security-updates
+        patterns: ['*']
